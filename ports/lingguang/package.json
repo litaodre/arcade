@@ -1,0 +1,18 @@
+{
+  "name": "tornado-chase-lingguang",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test round.test.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5472 --strictPort"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "fflate": "0.8.2",
+    "vite": "8.4.5"
+  }
+}

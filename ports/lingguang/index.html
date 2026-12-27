@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>龙卷风追逐赛</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
+body{margin:0;background:#161625;color:white;font:600 15px system-ui,"Microsoft YaHei",sans-serif;overflow:hidden}
+canvas,main,section{position:absolute;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}
+section{padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:space-between}
+#intro{justify-content:center;align-items:flex-start;padding-left:7vw;background:linear-gradient(90deg,#0f1223ef,#111426a6 32%,transparent 65%)}
+h1,h2,p{margin:0}
+h1,h2{font-size:clamp(48px,min(8vw,12vh),128px);font-weight:1000;line-height:1.07;letter-spacing:-.05em;transform:skew(-9deg);text-shadow:0 6px 0 #321e36}
+em,b{color:#ffcf44;font-style:normal}
+em{display:block}
+small{display:block;font:bold italic 12px Arial;letter-spacing:.22em;color:#ffcf44;margin:0 0 15px}
+p{line-height:1.75;margin:3vh 0;font-size:clamp(13px,1.55vw,18px);text-shadow:0 1px 4px #101323}
+button{border:1px solid #fffd;border-radius:14px;background:#161527b3;color:#fff;cursor:pointer;font:inherit;padding:12px 20px}
+button:active,button.on{background:#f8be31;color:#211832}
+.play{background:#ffcb32;color:#1f1931;font-size:21px;font-weight:900;min-width:210px;border:0;border-radius:6px;box-shadow:0 5px 0 #db6231;transform:skew(-7deg)}
+#keys{font-size:12px;color:#e2d8ce;margin-top:20px}
+#hud{background:linear-gradient(#060922bb,transparent 25%,transparent 70%,#0f101999)}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header{align-items:flex-start;font-variant-numeric:tabular-nums;text-shadow:0 2px 5px #121322}
+strong{font:bold italic 30px Arial}
+#timer{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#guide{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;white-space:nowrap;margin-top:5px}
+#arrow{font-size:25px;color:#ffdf48}
+#notice{position:absolute;top:28%;width:100%;left:0;text-align:center;text-shadow:0 2px 4px #17172b;font-size:19px}
+footer{align-items:flex-end}
+nav button{width:clamp(48px,9vw,80px);height:clamp(54px,11vh,80px);padding:0;border:1px solid #ffffff80;backdrop-filter:blur(6px)}
+#boost{color:#181226;background:#ffcd35;border:0}
+#boost.on{background:#6ef9ff}
+#pause{padding:10px 14px}
+#meter{height:5px;background:#ffffff40;margin-top:8px;width:100px}
+#bar{height:100%;background:#62e6fc;transform-origin:left}
+#modal{align-items:center;justify-content:center;text-align:center;background:#0f1123d9}
+h2{font-size:clamp(32px,8vh,64px);color:#ffcf44}
+#again{margin-top:22px}
+@media(max-aspect-ratio:11/10){
+ #intro{padding-left:18px;justify-content:space-between;align-items:center;text-align:center;background:linear-gradient(#10132588,transparent 45%,transparent 62%,#0e1224 96%)}
+ h1{font-size:min(12vw,8vh)}
+ em{display:inline}
+ small{margin:2vh 0 9px}
+ #keys{display:none}
+ p{margin:1vh 0 2vh}
+ #actions{padding-bottom:2vh}
+ #meter{width:76px}
+}
+@media(max-width:420px){nav{gap:5px}nav button{width:14vw;font-size:14px}strong{font-size:24px}section{padding-left:10px;padding-right:10px}}
+@media(max-height:480px){#keys{display:none}p{margin:2vh 0}small{margin:0 0 5px}#notice{top:33%}nav button{height:48px}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="scene" aria-label="龙卷风追逐赛"></canvas>
+<section id="intro">
+<div><small>TORNADO CHASE &nbsp; // &nbsp; 90 SEC</small><h1>龙卷风<em>追逐赛</em></h1></div>
+<div id="actions">
+<p>和 4 名 AI 车手争夺离风眼最近的位置。<br>距离前三持续得分，冲进红圈会被卷飞！</p>
+<button class="play" id="start">开始追逐　❯❯</button>
+<div id="keys">自动前进　← → 转向　↓ 刹车　空格漂移　Shift 加速</div>
+</div>
+</section>
+<section id="hud" hidden>
+<header>
+<div><strong id="score"></strong> 分<br><b id="rank"></b><div id="meter"><div id="bar"></div></div></div>
+<div id="timer"><strong id="time"></strong><div id="guide"><span id="arrow">↑</span><span id="range"></span></div></div>
+<button id="pause" aria-label="暂停">Ⅱ</button>
+</header>
+<div id="notice"></div>
+<footer>
+<nav><button data-key="left" aria-label="左转">◀</button><button data-key="right" aria-label="右转">▶</button></nav>
+<nav><button data-key="brake">刹车</button><button data-key="drift">漂移</button><button id="boost" data-key="boost">加速</button></nav>
+</footer>
+</section>
+<section id="modal" hidden>
+<h2 id="title"></h2>
+<p id="result"></p>
+<button class="play" id="continue">继续追逐</button>
+<button id="again">重新开始</button>
+</section>
+</main>
+<!--GAME-->
+</body></html>
