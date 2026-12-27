@@ -1,0 +1,15 @@
+{
+  "navigationBar": {
+    "visible": false,
+    "title": "龙卷风追逐赛",
+    "backgroundColor": "#161625",
+    "foregroundColor": "#FFFFFF"
+  },
+  "orientation": "landscape",
+  "artifact": {
+    "title": "龙卷风追逐赛",
+    "versionDescription": "90 秒限时追逐，与四名 AI 车手抢占风眼外围。支持触屏和键盘驾驶、漂移、加速和本机最高分。",
+    "shareDescription": "贴近风眼就能得分，冲进红圈就会被卷飞。你能坚持 90 秒吗？",
+    "coverImage": "public/cover.png"
+  }
+}
