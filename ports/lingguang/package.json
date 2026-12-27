@@ -3,9 +3,11 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node --test round.test.mjs",
-    "preview": "vite preview --host 127.0.0.1 --port 5472 --strictPort"
+    "start": "node original.mjs",
+    "dev": "node original.mjs",
+    "preview": "node original.mjs",
+    "prototype:build": "node build.mjs",
+    "prototype:test": "node --test round.test.mjs"
   },
   "dependencies": {
     "three": "0.187.0"
