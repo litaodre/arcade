@@ -1,0 +1,20 @@
+{
+  "name": "tornado-chase-lingguang",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node original.mjs",
+    "dev": "node original.mjs",
+    "preview": "node original.mjs",
+    "prototype:build": "node build.mjs",
+    "prototype:test": "node --test round.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "fflate": "0.8.2",
+    "vite": "8.4.5"
+  }
+}
