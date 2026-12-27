@@ -19,14 +19,11 @@ async function loadIn(vendor: string) {
     await load("before");
     const before = any.mock.calls.length;
     (0, eval)(readFileSync("public/arrival.js", "utf8"));
+    expect(AbortSignal.any).toBe(any);
     return { before, after: await load("after"), all: any.mock.calls.length };
 }
 
-//  Once `before` is 0 three does without it by itself, and the line in public/arrival.js can go.
-it("lets three load in Safari's engine without the signal that keeps its pages in memory", async () => {
-    expect(await loadIn("Apple Computer, Inc.")).toEqual({ before: 1, after: "after", all: 1 });
-});
-
-it("leaves every other browser as it is", async () => {
-    expect(await loadIn("Google Inc.")).toEqual({ before: 1, after: "after", all: 2 });
+//  Three now joins the signals itself. Keep the browser's own method available to the rest of the page.
+it.each(["Apple Computer, Inc.", "Google Inc."])("loads files without calling or replacing AbortSignal.any on %s", async (vendor) => {
+    expect(await loadIn(vendor)).toEqual({ before: 0, after: "after", all: 0 });
 });

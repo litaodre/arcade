@@ -18,7 +18,7 @@ import { trip } from "./round/tripLine";
  *  fill its empty seats. */
 export const game = defineGame({
     room,
-    name: "Too Close",
+    name: "龙卷风追逐赛",
     start: "play",
     plugins: [
         cameras(),

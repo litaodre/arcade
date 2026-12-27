@@ -15,7 +15,7 @@ const names = Object.keys(soldTrucks) as TruckName[];
 const car = (much: Partial<ShownCar>) => ({ name: "Sam", isMine: false, mode: CarMode.Ground, paint: 1, body: 0, ...much }) as ShownCar;
 /** The file behind an address, which under Vite may be a path from the game's folder. */
 const read = (address: string) => {
-    const path = decodeURIComponent(new URL(address, "file:///").pathname);
+    const path = decodeURIComponent(new URL(address, "file:///").pathname).replace(/^\/(?:@fs\/)?(?=[A-Za-z]:\/)/, "");
     return readFileSync(existsSync(path) ? path : resolve(`.${path.replace("/@fs", "")}`));
 };
 const triangles = (model: PackedModel) => Object.fromEntries(Object.entries(model.meshes).map(([name, { index }]) => [name, index.length / 3]));
