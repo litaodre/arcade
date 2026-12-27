@@ -12,7 +12,7 @@ const free = Object.keys(bodies) as (keyof typeof bodies)[];
 const back = 2;
 /** How far the back window reaches to its nearer side at a height. */
 async function readHalf(address: string, high: number) {
-    const path = decodeURIComponent(new URL(address, "file:///").pathname);
+    const path = decodeURIComponent(new URL(address, "file:///").pathname).replace(/^\/(?:@fs\/)?(?=[A-Za-z]:\/)/, "");
     const { position, make, index } = (await readModel(readFileSync(existsSync(path) ? path : resolve(`.${path.replace("/@fs", "")}`)) as never)).meshes.glass!;
     const across: number[] = [];
     for (let k = 0; k < index.length; k += 3) {
